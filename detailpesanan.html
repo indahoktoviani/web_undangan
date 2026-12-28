@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perc. Windykatili - Detail Pesanan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #e5e1e1; 
+            
+            /* MOTIF BATIK KAWUNG BASE64 (SAMA PERSIS DENGAN HALAMAN LAIN) */
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cGF0aCBkPSJNMzAgMCBDMTUgMCAwIDE1IDAgMzAgQzAgNDUgMTUgNjAgMzAgNjAgQzQ1IDYwIDYwIDQ1IDYwIDMwIEM2MCAxNSA0NSAwIDMwIDAgWiBNMzAgNSBDNDAgNSA1MCAxMiA1MCAyMiBDNDAgMjIgMzAgMTggMzAgNSBaIE01IDMwIEM1IDIwIDEyIDEwIDIyIDEwIEMyMiAyMCAxOCAzMCA1IDMwIFogTTMwIDU1IEMyMCA1NSAxMCA0OCAxMCAzOCBDMjAgMzggMzAgNDIgMzAgNTUgWiBNNTUgMzAgQzU1IDQwIDQ4IDUwIDM4IDUwIEMzOCA0MCA0MiAzMCA1NSAzMCBaIiBmaWxsPSIjOWU4YzdjIiBmaWxsLW9wYWNpdHk9IjAuMTIiLz48L3N2Zz4=");
+            background-repeat: repeat;
+            background-size: 50px 50px;
+            background-attachment: fixed;
+            color: #000000; 
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .border-cocoa { border-color: #B59A7C; } 
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR TRANSPLARAN KACA -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-[#B59A7C]/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="homepage.html" class="flex flex-col">
+                    <span class="text-xl font-bold font-serif text-black tracking-wide">Perc. Windykatili</span>
+                    <span class="text-xs text-black opacity-60 tracking-wider">Undangan Pernikahan</span>
+                </a>
+                <a href="pesanansaya.html" class="text-xs font-medium text-black hover:underline">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-2xl mx-auto px-4 py-8 space-y-4 text-xs w-full flex-grow">
+        
+        <!-- RINGKASAN BIAYA -->
+        <div class="bg-white/90 backdrop-blur-xs p-6 rounded-xl border border-cocoa shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-black border-b border-gray-200 pb-2">Ringkasan Biaya</h3>
+            <div class="space-y-2">
+                <div class="flex justify-between text-gray-600">
+                    <span>Subtotal (<span id="txt-jumlah-lembar">0</span> lembar)</span>
+                    <span id="txt-subtotal">Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-dashed border-gray-300 font-bold text-sm text-black">
+                    <span>Total</span>
+                    <span id="txt-total-akhir">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- METODE PEMBAYARAN -->
+        <div class="bg-white/90 backdrop-blur-xs p-6 rounded-xl border border-cocoa shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-black border-b border-gray-200 pb-2">Metode Pembayaran</h3>
+            
+            <div>
+                <p class="font-semibold text-black">Transfer Bank / QRIS</p>
+                <p class="text-[11px] text-gray-500 mt-1">
+                    Batas Waktu Pembayaran:<br>
+                    <span class="font-medium text-black">6 Juli 2026 - 23:59 WIB</span>
+                </p>
+            </div>
+
+            <div class="space-y-2 pt-2">
+                <!-- TOMBOL MEMBUKA POPUP QRIS -->
+                <button onclick="bukaModalQRIS()" class="w-full bg-[#065F46] hover:bg-[#044E39] text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-wallet"></i>
+                    Bayar Sekarang (<span id="txt-btn-bayar">Rp 0</span>)
+                </button>
+
+                <!-- TOMBOL LIHAT DETAIL PEMBAYARAN -->
+                <button onclick="bukaModalQRIS()" class="w-full bg-[#9CA3AF] hover:bg-[#6B7280] text-white py-3 rounded-lg font-semibold transition cursor-pointer">
+                    Lihat Detail Pembayaran
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- POPUP / MODAL QRIS -->
+    <div id="modalQRIS" class="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white max-w-sm w-full rounded-2xl p-6 shadow-2xl border border-cocoa text-center space-y-4 relative animate-fade-in">
+            
+            <!-- Tombol Silang (Tutup) -->
+            <button onclick="tutupModalQRIS()" class="absolute top-4 right-4 text-gray-400 hover:text-black text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div>
+                <span class="bg-red-100 text-red-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Metode Pembayaran</span>
+                <h3 class="text-lg font-bold text-black mt-2">Pembayaran QRIS</h3>
+                <p class="text-[11px] text-gray-500">Scan QR Code di bawah menggunakan E-Wallet (DANA/OVO/GoPay) atau M-Banking kamu.</p>
+            </div>
+
+            <!-- TAMPILAN BARCODE QRIS VALID -->
+            <div class="bg-[#FAF9F7] p-4 rounded-xl border border-cocoa inline-block space-y-3 w-full">
+                <div class="flex justify-center items-center gap-2 border-b border-gray-200 pb-2">
+                    <span class="font-bold text-red-600 text-base tracking-widest">QRIS</span>
+                </div>
+                
+                <div class="bg-white p-3 rounded-lg border border-gray-200 flex justify-center items-center">
+                    <img id="img-qris" src="" alt="QRIS Pembayaran" class="w-48 h-48 object-contain">
+                </div>
+
+                <div class="text-[11px] text-gray-600 space-y-0.5">
+                    <p class="font-semibold text-black">Merchant: Perc. Windykatili</p>
+                    <p class="text-[10px] opacity-75">Total Tagihan: <b id="txt-modal-total">Rp 0</b></p>
+                </div>
+            </div>
+
+            <!-- TOMBOL KONFIRMASI PEMBAYARAN -->
+            <div class="space-y-2 pt-1">
+                <button onclick="selesaikanPembayaran()" class="w-full bg-[#065F46] hover:bg-[#044E39] text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Saya Sudah Bayar
+                </button>
+                <button onclick="tutupModalQRIS()" class="w-full text-gray-500 hover:text-black py-1 font-medium text-xs">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            localStorage.removeItem('status_pembayaran');
+            muatDataPesanan();
+        }
+
+        function muatDataPesanan() {
+            const dataPesanan = JSON.parse(localStorage.getItem('item_keranjang'));
+
+            if (dataPesanan) {
+                // Total langsung diambil dari Subtotal (tanpa penambahan ongkir)
+                const totalAkhir = dataPesanan.total; 
+
+                // Render ke elemen HTML
+                document.getElementById('txt-jumlah-lembar').innerText = dataPesanan.jumlah;
+                document.getElementById('txt-subtotal').innerText = "Rp " + totalAkhir.toLocaleString('id-ID');
+                document.getElementById('txt-total-akhir').innerText = "Rp " + totalAkhir.toLocaleString('id-ID');
+                document.getElementById('txt-btn-bayar').innerText = "Rp " + totalAkhir.toLocaleString('id-ID');
+                document.getElementById('txt-modal-total').innerText = "Rp " + totalAkhir.toLocaleString('id-ID');
+
+                // Generate QRIS dengan total harga tanpa ongkir
+                document.getElementById('img-qris').src = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=PEMBAYARAN_QRIS_PERCETAKAN_WINDYKATILI_TOTAL_RP" + totalAkhir;
+            }
+        }
+
+        function bukaModalQRIS() {
+            document.getElementById('modalQRIS').classList.remove('hidden');
+        }
+
+        function tutupModalQRIS() {
+            document.getElementById('modalQRIS').classList.add('hidden');
+        }
+
+        function selesaikanPembayaran() {
+            localStorage.setItem('status_pembayaran', 'LUNAS');
+            window.location.href = "konfirmasi.html";
+        }
+    </script>
+
+</body>
+</html>

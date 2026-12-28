@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perc. Windykatili - Katalog Undangan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #e5e1e1; 
+            
+            /* MOTIF BATIK KAWUNG BASE64 */
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cGF0aCBkPSJNMzAgMCBDMTUgMCAwIDE1IDAgMzAgQzAgNDUgMTUgNjAgMzAgNjAgQzQ1IDYwIDYwIDQ1IDYwIDMwIEM2MCAxNSA0NSAwIDMwIDAgWiBNMzAgNSBDNDAgNSA1MCAxMiA1MCAyMiBDNDAgMjIgMzAgMTggMzAgNSBaIE01IDMwIEM1IDIwIDEyIDEwIDIyIDEwIEMyMiAyMCAxOCAzMCA1IDMwIFogTTMwIDU1IEMyMCA1NSAxMCA0OCAxMCAzOCBDMjAgMzggMzAgNDIgMzAgNTUgWiBNNTUgMzAgQzU1IDQwIDQ4IDUwIDM4IDUwIEMzOCA0MCA0MiAzMCA1NSAzMCBaIiBmaWxsPSIjOWU4YzdjIiBmaWxsLW9wYWNpdHk9IjAuMTIiLz48L3N2Zz4=");
+            background-repeat: repeat;
+            background-size: 50px 50px;
+            background-attachment: fixed;
+            color: #000000; 
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .text-primary { color: #000000; }
+        .text-dark { color: #000000; }
+        .border-cocoa { border-color: #000000; }
+        .bg-button { background-color: #000000; }
+        .bg-button:hover { background-color: #262626; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVBAR TRANSPARAN KACA -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="homepage.html" class="flex flex-col">
+                    <span class="text-xl font-bold font-serif text-black tracking-wide">Perc. Windykatili</span>
+                    <span class="text-xs text-black opacity-60 tracking-wider">Undangan Pernikahan</span>
+                </a>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="homepage.html" class="text-black opacity-75 hover:opacity-100 transition duration-200">Beranda</a>
+                    <a href="katalog.html" class="text-black border-b-2 border-black pb-1 font-semibold">Katalog</a>
+                    <a href="keranjang.html" class="text-black opacity-75 hover:opacity-100 transition duration-200">Keranjang</a>
+                    <a href="pesanansaya.html" class="text-black opacity-75 hover:opacity-100 transition duration-200">Pesanan Saya</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button onclick="toggleSearch()" class="text-black hover:opacity-75 transition duration-200 focus:outline-none">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <a href="keranjang.html" class="text-black hover:opacity-75 transition duration-200 relative">
+                        <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        <span id="badge-keranjang" class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEARCH BAR TOGGLE -->
+        <div id="search-bar" class="hidden bg-white/90 backdrop-blur-md border-t border-black/20 p-4 transition-all duration-300">
+            <div class="max-w-md mx-auto flex items-center gap-2">
+                <div class="relative w-full">
+                    <input type="text" id="input-search" onkeyup="cariProduk()" placeholder="Cari nama atau deskripsi undangan..." class="w-full pl-9 pr-4 py-2 border border-black rounded-lg text-xs font-medium focus:outline-none focus:ring-1 focus:ring-black">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-xs"></i>
+                </div>
+                <button onclick="toggleSearch()" class="text-xs text-gray-500 hover:text-black font-semibold px-2">Batal</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-xs">
+        <div class="mb-8 p-4 bg-white/90 backdrop-blur-xs rounded-xl shadow-xs border border-black inline-block">
+            <h2 class="text-2xl font-bold font-serif mb-1 text-black">Koleksi Desain Undangan</h2>
+            <p class="text-black font-medium text-xs">Pilih desain blangko undangan pernikahan terbaik untuk momen spesial Anda.</p>
+        </div>
+        
+        <div id="not-found" class="hidden bg-white rounded-xl border border-black p-8 text-center my-4">
+            <i class="fa-solid fa-circle-exclamation text-3xl text-gray-400 mb-2"></i>
+            <p class="text-sm font-semibold text-gray-700">Produk yang Anda cari tidak ditemukan.</p>
+        </div>
+
+        <div id="katalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            
+            <!-- Produk 1 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan1.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+1';" alt="Windykatili 27" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 27</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Desain elegant dark dengan ornamen bunga peony pink yang kontras dan anggun.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty1', -1, 1500, 'total1')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty1" value="10" min="1" oninput="hitungTotal('qty1', 1500, 'total1')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty1', 1, 1500, 'total1')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total1" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 27', 1500, 'qty1', 'gambar undangan/undangan1.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan2.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+2';" alt="Windykatili 46" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 46</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Nuansa watercolor biru toska cerah berpadu dengan lukisan bunga putih suci.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty2', -1, 1500, 'total2')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty2" value="10" min="1" oninput="hitungTotal('qty2', 1500, 'total2')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty2', 1, 1500, 'total2')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total2" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 46', 1500, 'qty2', 'gambar undangan/undangan2.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan3.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+3';" alt="Windykatili 47" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 47</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Gaya soft pastel kecokelatan dengan frame emas rose gold dekoratif nan mewah.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty3', -1, 1500, 'total3')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty3" value="10" min="1" oninput="hitungTotal('qty3', 1500, 'total3')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty3', 1, 1500, 'total3')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total3" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 47', 1500, 'qty3', 'gambar undangan/undangan3.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 4 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan4.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+4';" alt="Windykatili 55" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 55</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Sentuhan marble biru safir dan goresan emas abstrak elegan untuk tema modern.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty4', -1, 1500, 'total4')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty4" value="10" min="1" oninput="hitungTotal('qty4', 1500, 'total4')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty4', 1, 1500, 'total4')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total4" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 55', 1500, 'qty4', 'gambar undangan/undangan4.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 5 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan5.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+5';" alt="Windykatili 61" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 61</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Model lipat tiga klasik dengan background cream hangat dan bunga marun eksotis.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty5', -1, 1500, 'total5')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty5" value="10" min="1" oninput="hitungTotal('qty5', 1500, 'total5')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty5', 1, 1500, 'total5')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total5" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 61', 1500, 'qty5', 'gambar undangan/undangan5.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 6 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan6.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+6';" alt="Windykatili 56" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 56</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Kombinasi warna earth-tone abu-abu kecokelatan yang menenangkan dan estetis.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty6', -1, 1500, 'total6')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty6" value="10" min="1" oninput="hitungTotal('qty6', 1500, 'total6')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty6', 1, 1500, 'total6')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total6" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 56', 1500, 'qty6', 'gambar undangan/undangan6.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 7 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan7.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+7';" alt="Windykatili 70" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 70</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Konsep floral hijau sage kekinian dengan font kaligrafi indah yang menawan.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty7', -1, 1500, 'total7')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty7" value="10" min="1" oninput="hitungTotal('qty7', 1500, 'total7')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty7', 1, 1500, 'total7')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total7" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 70', 1500, 'qty7', 'gambar undangan/undangan7.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 8 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan8.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+8';" alt="Windykatili 82" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 82</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Gaya rustic kayu hangat dipadukan dengan aksen dedaunan hijau alami.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty8', -1, 1500, 'total8')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty8" value="10" min="1" oninput="hitungTotal('qty8', 1500, 'total8')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty8', 1, 1500, 'total8')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total8" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 82', 1500, 'qty8', 'gambar undangan/undangan8.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 9 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan9.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+9';" alt="Windykatili 99" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 99</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Tampilan eksklusif warna gold emosional dengan lukisan ornamen kerajaan mewah.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty9', -1, 1500, 'total9')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty9" value="10" min="1" oninput="hitungTotal('qty9', 1500, 'total9')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty9', 1, 1500, 'total9')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total9" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 99', 1500, 'qty9', 'gambar undangan/undangan9.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Produk 10 -->
+            <div class="card-produk bg-white rounded-xl border border-black overflow-hidden shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="relative pt-[75%] bg-gray-50 border-b border-black">
+                        <img src="gambar undangan/undangan10.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300?text=Gambar+Undangan+10';" alt="Windykatili 100" class="absolute inset-0 w-full h-full object-contain p-2">
+                    </div>
+                    <div class="p-4 space-y-2">
+                        <p class="nama-produk font-bold text-sm text-black">Perc. Windykatili 100</p>
+                        <p class="deskripsi-produk text-black opacity-80 text-[10px]">Desain minimalis modern dengan sentuhan garis emas geometris serta nuansa pastel elegan.</p>
+                        <p class="font-bold text-black text-sm">Rp 1.500 <span class="text-[10px] font-normal text-gray-500">/ lembar</span></p>
+
+                        <div class="pt-2 border-t border-gray-100 space-y-1">
+                            <label class="block text-[11px] font-semibold text-black">Jumlah Lembar:</label>
+                            <div class="flex items-center gap-2">
+                                <button onclick="ubahJumlah('qty10', -1, 1500, 'total10')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">-</button>
+                                <input type="number" id="qty10" value="10" min="1" oninput="hitungTotal('qty10', 1500, 'total10')" class="w-16 text-center border border-black rounded py-0.5 text-xs font-bold focus:outline-none">
+                                <button onclick="ubahJumlah('qty10', 1, 1500, 'total10')" class="bg-gray-200 hover:bg-gray-300 w-6 h-6 rounded text-black font-bold flex items-center justify-center text-xs">+</button>
+                                <span class="text-[10px] text-gray-500">lembar</span>
+                            </div>
+                            <p class="text-[11px] text-gray-700 pt-1">Total: <b id="total10" class="text-black font-bold">Rp 15.000</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="tambahKeKeranjang('Perc. Windykatili 100', 1500, 'qty10', 'gambar undangan/undangan10.png')" class="w-full text-white py-2 rounded text-center font-medium bg-button text-[11px] cursor-pointer">Masukkan Keranjang</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PANGGIL JS EKSTERNAL -->
+    <script src="script.js"></script>
+</body>
+</html>

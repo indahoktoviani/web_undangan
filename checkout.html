@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perc. Windykatili - Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #e5e1e1; 
+            
+            /* MOTIF BATIK KAWUNG BASE64 (SAMA PERSIS DENGAN HALAMAN LAIN) */
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cGF0aCBkPSJNMzAgMCBDMTUgMCAwIDE1IDAgMzAgQzAgNDUgMTUgNjAgMzAgNjAgQzQ1IDYwIDYwIDQ1IDYwIDMwIEM2MCAxNSA0NSAwIDMwIDAgWiBNMzAgNSBDNDAgNSA1MCAxMiA1MCAyMiBDNDAgMjIgMzAgMTggMzAgNSBaIE01IDMwIEM1IDIwIDEyIDEwIDIyIDEwIEMyMiAyMCAxOCAzMCA1IDMwIFogTTMwIDU1IEMyMCA1NSAxMCA0OCAxMCAzOCBDMjAgMzggMzAgNDIgMzAgNTUgWiBNNTUgMzAgQzU1IDQwIDQ4IDUwIDM4IDUwIEMzOCA0MCA0MiAzMCA1NSAzMCBaIiBmaWxsPSIjOWU4YzdjIiBmaWxsLW9wYWNpdHk9IjAuMTIiLz48L3N2Zz4=");
+            background-repeat: repeat;
+            background-size: 50px 50px;
+            background-attachment: fixed;
+            color: #000000; 
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .text-primary { color: #A77B4D; }
+        .text-dark { color: #000000; }
+        .border-cocoa { border-color: #B59A7C; }
+        .bg-button { background-color: #4A3428; }
+        .bg-button:hover { background-color: #36251C; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVBAR TRANSPLARAN KACA -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-[#B59A7C]/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="homepage.html" class="flex flex-col">
+                    <span class="text-xl font-bold font-serif text-black tracking-wide">Perc. Windykatili</span>
+                    <span class="text-xs text-dark opacity-60 tracking-wider">Undangan Pernikahan</span>
+                </a>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="homepage.html" class="text-dark opacity-75 hover:opacity-100 hover:text-primary transition duration-200">Beranda</a>
+                    <a href="katalog.html" class="text-dark opacity-75 hover:opacity-100 hover:text-primary transition duration-200">Katalog</a>
+                    <a href="keranjang.html" class="text-dark opacity-75 hover:opacity-100 hover:text-primary transition duration-200">Keranjang</a>
+                    <a href="pesanansaya.html" class="text-dark opacity-75 hover:opacity-100 hover:text-primary transition duration-200">Pesanan Saya</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button class="text-dark hover:text-primary transition duration-200"><i class="fa-solid fa-magnifying-glass text-lg"></i></button>
+                    <a href="keranjang.html" class="text-dark hover:text-primary transition duration-200 relative"><i class="fa-solid fa-basket-shopping text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-xs">
+        <h2 class="text-2xl font-bold font-serif mb-6 text-black text-center">Formulir Checkout</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-white/90 backdrop-blur-xs rounded-xl border border-cocoa p-6 shadow-md space-y-4">
+                <h3 class="text-sm font-bold text-dark border-b border-cocoa pb-2">Informasi Pengiriman</h3>
+                <div>
+                    <label class="block font-medium mb-1">Nama Lengkap Pemesan</label>
+                    <input type="text" class="w-full p-2 border border-cocoa rounded bg-gray-50 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Masukkan nama Anda">
+                </div>
+                <div>
+                    <label class="block font-medium mb-1">Nomor WhatsApp</label>
+                    <input type="tel" class="w-full p-2 border border-cocoa rounded bg-gray-50 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="08xxxxxxxxxx">
+                </div>
+                <div>
+                    <label class="block font-medium mb-1">Alamat Pengiriman Lengkap</label>
+                    <textarea rows="3" class="w-full p-2 border border-cocoa rounded bg-gray-50 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Nama jalan, nomor rumah, kecamatan, kota"></textarea>
+                </div>
+            </div>
+
+            <div class="bg-white/90 backdrop-blur-xs rounded-xl border border-cocoa p-6 shadow-md h-fit space-y-4">
+                <h3 class="text-sm font-bold text-dark border-b border-cocoa pb-2">Ringkasan Pesanan</h3>
+                <div class="flex justify-between font-medium text-gray-600">
+                    <span>Perc. Windykatili 27 (x500)</span>
+                    <span>Rp 1.750.000</span>
+                </div>
+                <div class="flex justify-between font-medium text-gray-600">
+                    <span>Ongkos Kirim</span>
+                    <span class="text-green-600 font-semibold">Gratis</span>
+                </div>
+                <hr class="border-cocoa">
+                <div class="flex justify-between font-bold text-sm text-dark">
+                    <span>Total Akhir</span>
+                    <span class="text-primary">Rp 1.750.000</span>
+                </div>
+                <a href="pesanansaya.html" class="block w-full text-center text-white py-3 rounded-lg font-semibold transition duration-300 bg-button text-[12px] shadow-sm">
+                    Buat Pesanan Sekarang
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

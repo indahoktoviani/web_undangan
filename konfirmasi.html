@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perc. Windykatili - Status Pembayaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #e5e1e1; 
+            
+            /* MOTIF BATIK KAWUNG SAMA PERSIS DENGAN PESANAN SAYA & LOGIN */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M30 0 C15 0 0 15 0 30 C0 45 15 60 30 60 C45 60 60 45 60 30 C60 15 45 0 30 0 Z M30 5 C40 5 50 12 50 22 C40 22 30 18 30 5 Z M5 30 C5 20 12 10 22 10 C22 20 18 30 5 30 Z M30 55 C20 55 10 48 10 38 C20 38 30 42 30 55 Z M55 30 C55 40 48 50 38 50 C38 40 42 30 55 30 Z" fill="%239e8c7c" fill-opacity="0.12"/></svg>');
+            background-repeat: repeat;
+            background-size: 50px 50px;
+            background-attachment: fixed;
+            color: #000000; 
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .border-cocoa { border-color: #B59A7C; } 
+        .bg-button { background-color: #4A3428; }
+        .bg-button:hover { background-color: #36251C; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR TRANSPLARAN KACA (Agar motif menyatu dari atas) -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-[#B59A7C]/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="homepage.html" class="flex flex-col">
+                    <span class="text-xl font-bold font-serif text-black tracking-wide">Perc. Windykatili</span>
+                    <span class="text-xs text-black opacity-60 tracking-wider">Undangan Pernikahan</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-xl border border-cocoa shadow-lg max-w-md w-full text-center space-y-6">
+            
+            <!-- IKON STATUS (DIKONTROL JAVASCRIPT) -->
+            <div id="statusIcon" class="w-16 h-16 rounded-full flex items-center justify-center mx-auto transition-all duration-300">
+                <!-- Icon akan diisi JS -->
+            </div>
+
+            <!-- JUDUL & SUBJUDUL -->
+            <div class="space-y-2">
+                <h2 id="statusTitle" class="text-2xl font-bold font-serif text-black">Memeriksa Status...</h2>
+                <p id="statusDesc" class="text-xs text-gray-600">Mohon tunggu sebentar.</p>
+            </div>
+
+            <!-- RINCIAN PESANAN -->
+            <div class="bg-[#FAF9F7] p-4 rounded-lg border border-cocoa text-left text-xs space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">No. Pesanan:</span>
+                    <span class="font-bold text-black" id="noPesanan">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Total Biaya:</span>
+                    <span class="font-bold text-black" id="totalBiaya">Rp 0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Status Pembayaran:</span>
+                    <span class="font-semibold" id="textStatus">Menunggu</span>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="space-y-3 text-xs">
+                <a id="btnAksi" href="homepage.html" class="w-full text-white py-3 rounded-lg font-medium bg-button transition block text-center">
+                    Kembali ke Beranda
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- LOGIKA VERIFIKASI PEMBAYARAN -->
+    <script>
+        window.onload = function() {
+            const statusPembayaran = localStorage.getItem('status_pembayaran');
+            const daftarPesanan = JSON.parse(localStorage.getItem('daftar_pesanan')) || [];
+            
+            const statusIcon = document.getElementById('statusIcon');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusDesc = document.getElementById('statusDesc');
+            const textStatus = document.getElementById('textStatus');
+            const btnAksi = document.getElementById('btnAksi');
+            const noPesananEl = document.getElementById('noPesanan');
+            const totalBiayaEl = document.getElementById('totalBiaya');
+
+            // Ambil data pesanan terbaru dari LocalStorage
+            if (daftarPesanan.length > 0) {
+                const pesananTerakhir = daftarPesanan[0];
+                noPesananEl.innerText = pesananTerakhir.id || pesananTerakhir.noPesanan || "INV12345678";
+
+                let total = 0;
+                if (pesananTerakhir.items && Array.isArray(pesananTerakhir.items)) {
+                    pesananTerakhir.items.forEach(item => {
+                        total += (item.harga * item.jumlah);
+                    });
+                }
+                if (totalBiayaEl) {
+                    totalBiayaEl.innerText = "Rp " + total.toLocaleString('id-ID');
+                }
+            }
+
+            if (statusPembayaran === 'LUNAS') {
+                // TAMPILAN JIKA SUDAH DIBAYAR
+                statusIcon.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl";
+                statusIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                
+                statusTitle.innerText = "Pesanan Berhasil!";
+                statusDesc.innerText = "Terima kasih, pembayaran Anda telah kami terima dan pesanan sedang diproses.";
+                
+                textStatus.innerText = "LUNAS";
+                textStatus.className = "font-semibold text-emerald-600";
+                
+                btnAksi.innerText = "Kembali ke Beranda";
+                btnAksi.href = "homepage.html";
+            } else {
+                // TAMPILAN JIKA BELUM DIBAYAR
+                statusIcon.className = "w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-2xl";
+                statusIcon.innerHTML = '<i class="fa-solid fa-clock"></i>';
+                
+                statusTitle.innerText = "Pesanan Belum Dibayar!";
+                statusDesc.innerText = "Kami belum menerima pembayaran untuk pesanan ini. Silakan selesaikan pembayaran terlebih dahulu.";
+                
+                textStatus.innerText = "BELUM DIBAYAR";
+                textStatus.className = "font-semibold text-amber-600";
+                
+                btnAksi.innerText = "Lihat Pesanan Saya";
+                btnAksi.href = "pesanansaya.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

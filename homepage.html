@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perc. Windykatili - Beranda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #e5e1e1; 
+            
+            /* MOTIF BATIK KAWUNG BASE64 */
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48cGF0aCBkPSJNMzAgMCBDMTUgMCAwIDE1IDAgMzAgQzAgNDUgMTUgNjAgMzAgNjAgQzQ1IDYwIDYwIDQ1IDYwIDMwIEM2MCAxNSA0NSAwIDMwIDAgWiBNMzAgNSBDNDAgNSA1MCAxMiA1MCAyMiBDNDAgMjIgMzAgMTggMzAgNSBaIE01IDMwIEM1IDIwIDEyIDEwIDIyIDEwIEMyMiAyMCAxOCAzMCA1IDMwIFogTTMwIDU1IEMyMCA1NSAxMCA0OCAxMCAzOCBDMjAgMzggMzAgNDIgMzAgNTUgWiBNNTUgMzAgQzU1IDQwIDQ4IDUwIDM4IDUwIEMzOCA0MCA0MiAzMCA1NSAzMCBaIiBmaWxsPSIjOWU4YzdjIiBmaWxsLW9wYWNpdHk9IjAuMTIiLz48L3N2Zz4=");
+            background-repeat: repeat;
+            background-size: 50px 50px;
+            background-attachment: fixed;
+            color: #000000; 
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .text-primary { color: #000000; }
+        .text-dark { color: #000000; }
+        .border-cocoa { border-color: #000000; }
+        .bg-button { background-color: #000000; }
+        .bg-button:hover { background-color: #262626; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVBAR TRANSPARAN KACA -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="homepage.html" class="flex flex-col">
+                    <span class="text-xl font-bold font-serif text-black tracking-wide">Perc. Windykatili</span>
+                    <span class="text-xs text-black opacity-60 tracking-wider">Undangan Pernikahan</span>
+                </a>
+                
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="homepage.html" class="text-black border-b-2 border-black pb-1 font-semibold">Beranda</a>
+                    <a href="katalog.html" class="text-black opacity-75 hover:opacity-100 transition duration-200">Katalog</a>
+                    <a href="keranjang.html" class="text-black opacity-75 hover:opacity-100 transition duration-200">Keranjang</a>
+                    <a href="pesanansaya.html" class="text-black opacity-75 hover:opacity-100 transition duration-200">Pesanan Saya</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Form Pencarian Singkat -->
+                    <div id="searchBox" class="hidden md:flex items-center border rounded-lg px-2 py-1 border-black bg-white">
+                        <input type="text" id="searchInput" placeholder="Cari undangan..." class="bg-transparent text-xs focus:outline-none text-black placeholder-gray-500 w-32">
+                        <button id="btnSearchSubmit" class="text-black hover:opacity-75"><i class="fa-solid fa-magnifying-glass text-xs"></i></button>
+                    </div>
+
+                    <button id="btnSearchToggle" class="md:hidden text-black hover:opacity-75 transition duration-200">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+
+                    <!-- Tombol Keranjang dengan Badge Jumlah Item -->
+                    <a href="keranjang.html" class="text-black hover:opacity-75 transition duration-200 relative">
+                        <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        <span id="cartCount" class="hidden absolute -top-2 -right-2 bg-red-700 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl border-2 p-8 md:p-16 text-center max-w-4xl mx-auto shadow-md border-black">
+            <h1 class="text-3xl md:text-5xl font-bold font-serif mb-4 tracking-wide text-black">
+                Undangan Pernikahan Elegan & Eksklusif
+            </h1>
+            <p class="max-w-xl mx-auto mb-8 text-xs md:text-sm leading-relaxed text-black font-medium">
+                Abadikan momen terindah dalam hidup Anda dengan desain undangan yang romantis, hangat, dan berkesan mewah.
+            </p>
+            <a href="katalog.html" class="inline-block text-white px-8 py-3.5 rounded-lg text-xs md:text-sm font-semibold transition duration-300 shadow-md bg-button">
+                Lihat Koleksi Undangan
+            </a>
+        </div>
+
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT HOMEPAGE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Fitur Pencarian ke Halaman Katalog
+            const searchInput = document.getElementById('searchInput');
+            const btnSearchSubmit = document.getElementById('btnSearchSubmit');
+
+            function performSearch() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    window.location.href = `katalog.html?search=${encodeURIComponent(query)}`;
+                }
+            }
+
+            btnSearchSubmit.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+
+            // 2. Hitung Jumlah Item di Keranjang dari LocalStorage
+            const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+            const cartCountElement = document.getElementById('cartCount');
+            if (cart.length > 0) {
+                cartCountElement.textContent = cart.length;
+                cartCountElement.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
